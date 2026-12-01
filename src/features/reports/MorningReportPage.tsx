@@ -1,21 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import type { MorningReport, Score } from '../../types'
 import { todayISO } from '../../lib/utils'
 import { Sun } from 'lucide-react'
 
-const empty: Omit<MorningReport, 'date' | 'createdAt'> = {
-  energy: 3,
-  focus: 3,
-  emotional: 3,
-  sleepQuality: 3,
-  sleepHours: undefined,
-  intention: '',
-}
-
 export function MorningReportPage() {
-  const [reports, setReports] = useLocalStorage<MorningReport[]>('safespace-morning', [])
+  const [reports, setReports] = useSyncedStorage<MorningReport[]>('safespace-morning', [])
   const today = todayISO()
   const existing = reports.find(r => r.date === today)
 

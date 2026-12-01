@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialDeadlines } from '../../data/mock'
 import type { Deadline } from '../../types'
 import { daysUntil, formatDays, uid } from '../../lib/utils'
 import { Plus, Trash2, Calendar } from 'lucide-react'
 
 export function DeadlinesPage() {
-  const [deadlines, setDeadlines] = useLocalStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
+  const [deadlines, setDeadlines] = useSyncedStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Deadline | null>(null)
 

@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import type { TodoItem, TodoPriority, TodoCategory, NoteItem } from '../../types'
 import { uid, todayISO } from '../../lib/utils'
 import { Plus, Trash2, Check, Pin, StickyNote, ListTodo } from 'lucide-react'
@@ -24,8 +24,8 @@ const CATEGORIES: { id: TodoCategory; label: string }[] = [
 type Tab = 'todos' | 'notes'
 
 export function TodosPage() {
-  const [todos, setTodos] = useLocalStorage<TodoItem[]>('safespace-todos', [])
-  const [notes, setNotes] = useLocalStorage<NoteItem[]>('safespace-notes', [])
+  const [todos, setTodos] = useSyncedStorage<TodoItem[]>('safespace-todos', [])
+  const [notes, setNotes] = useSyncedStorage<NoteItem[]>('safespace-notes', [])
   const [tab, setTab] = useState<Tab>('todos')
   const [filter, setFilter] = useState<'all' | 'today' | 'open'>('open')
 

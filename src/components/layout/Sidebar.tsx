@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Sun, Moon, ListTodo, Activity, Film, Utensils,
@@ -6,7 +7,7 @@ import {
 import { cn } from '../../lib/utils'
 import { AuthButton } from '../AuthButton'
 
-type NavItem = { to: string; label: string; icon: React.ComponentType<{ size?: number }> }
+type NavItem = { to: string; label: string; icon: ComponentType<{ size?: number }> }
 type NavEntry = NavItem | { type: 'divider' }
 
 const items: NavEntry[] = [

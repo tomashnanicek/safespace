@@ -1,4 +1,4 @@
-import type { CurrentStatus, StatusLabel, Score } from '../types'
+import type { CurrentStatus, StatusLabel } from '../types'
 
 export function evaluateStatus(s: Pick<CurrentStatus, 'social' | 'head' | 'physical' | 'emotional'>): {
   label: StatusLabel

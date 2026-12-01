@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialActivities, initialDeadlines } from '../../data/mock'
 import type { EveningReport, Score, TriggerTag, HelperTag, Activity, Deadline } from '../../types'
 import { todayISO } from '../../lib/utils'
@@ -32,9 +32,9 @@ const HELPERS: { id: HelperTag; label: string }[] = [
 ]
 
 export function EveningReportPage() {
-  const [reports, setReports] = useLocalStorage<EveningReport[]>('safespace-evening', [])
-  const [activities] = useLocalStorage<Activity[]>('safespace-activities', initialActivities)
-  const [deadlines] = useLocalStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
+  const [reports, setReports] = useSyncedStorage<EveningReport[]>('safespace-evening', [])
+  const [activities] = useSyncedStorage<Activity[]>('safespace-activities', initialActivities)
+  const [deadlines] = useSyncedStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
   const today = todayISO()
   const existing = reports.find(r => r.date === today)
 

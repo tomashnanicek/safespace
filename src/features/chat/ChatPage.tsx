@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react'
-import { Card } from '../../components/ui/Card'
 import { MessageCircle, Send } from 'lucide-react'
 
 type Msg = { role: 'user' | 'bot'; text: string }

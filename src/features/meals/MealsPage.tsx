@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialRecipes } from '../../data/mock'
 import type { Recipe } from '../../types'
 import { ShoppingCart, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
@@ -8,7 +8,7 @@ import { uid } from '../../lib/utils'
 import { parseRecipeFromUrl, isAiReady } from '../../lib/ai'
 
 export function MealsPage() {
-  const [recipes, setRecipes] = useLocalStorage<Recipe[]>('safespace-recipes', initialRecipes)
+  const [recipes, setRecipes] = useSyncedStorage<Recipe[]>('safespace-recipes', initialRecipes)
   const [portions, setPortions] = useState<Record<string, number>>({})
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Recipe | null>(null)

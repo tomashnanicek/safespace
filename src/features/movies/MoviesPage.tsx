@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialMovies } from '../../data/mock'
 import type { Movie } from '../../types'
 import { Shuffle, Plus, Trash2, ExternalLink, Eye, EyeOff } from 'lucide-react'
@@ -10,7 +10,7 @@ const GENRES = ['akční', 'komedie', 'drama', 'thriller', 'sci-fi', 'romantick�
 const MOODS = ['epické', 'relaxační', 'intenzivní', 'zábavné', 'melancholické', 'napínavé', 'mysl', 'absurdní']
 
 export function MoviesPage() {
-  const [movies, setMovies] = useLocalStorage<Movie[]>('safespace-movies', initialMovies)
+  const [movies, setMovies] = useSyncedStorage<Movie[]>('safespace-movies', initialMovies)
   const [maxRuntime, setMaxRuntime] = useState(180)
   const [moodFilter, setMoodFilter] = useState('')
   const [genreFilter, setGenreFilter] = useState('')

@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import type { BrainDumpEntry, OverthinkCategory } from '../../types'
 import { uid } from '../../lib/utils'
-import { Brain, Timer, Trash2, Shield, Zap, Archive } from 'lucide-react'
+import { Brain, Timer, Trash2, Shield, Archive } from 'lucide-react'
 
 const CATEGORIES: { id: OverthinkCategory; label: string }[] = [
   { id: 'prace-klienti', label: 'Práce / Klienti' },
@@ -17,7 +17,7 @@ const CATEGORIES: { id: OverthinkCategory; label: string }[] = [
 type Mode = 'menu' | 'dump' | 'filter' | 'shred'
 
 export function OverthinkingPage() {
-  const [entries, setEntries] = useLocalStorage<BrainDumpEntry[]>('safespace-braindumps', [])
+  const [entries, setEntries] = useSyncedStorage<BrainDumpEntry[]>('safespace-braindumps', [])
   const [mode, setMode] = useState<Mode>('menu')
 
   // Brain dump state

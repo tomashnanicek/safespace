@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import type { MorningReport, EveningReport } from '../../types'
 import { Link } from 'react-router-dom'
 import { BarChart3, Sun, Moon } from 'lucide-react'
@@ -20,16 +20,12 @@ function Bar({ value, max = 5, color = 'bg-white' }: { value: number; max?: numb
 }
 
 export function ReportsPage() {
-  const [morning] = useLocalStorage<MorningReport[]>('safespace-morning', [])
-  const [evening] = useLocalStorage<EveningReport[]>('safespace-evening', [])
+  const [morning] = useSyncedStorage<MorningReport[]>('safespace-morning', [])
+  const [evening] = useSyncedStorage<EveningReport[]>('safespace-evening', [])
 
   const sortedEvening = useMemo(
     () => [...evening].sort((a, b) => b.date.localeCompare(a.date)),
     [evening]
-  )
-  const sortedMorning = useMemo(
-    () => [...morning].sort((a, b) => b.date.localeCompare(a.date)),
-    [morning]
   )
 
   // Averages last 7 days

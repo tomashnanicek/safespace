@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialDeadlines, initialMovies, initialRecipes } from '../../data/mock'
 import { daysUntil, formatDays, todayISO } from '../../lib/utils'
 import { evaluateStatus, statusShareText } from '../../lib/status'
@@ -9,12 +9,12 @@ import type { Deadline, Movie, Recipe, MorningReport, EveningReport, CurrentStat
 import { Utensils, Shuffle, Sun, Moon, ArrowRight, Brain, Share2, Check } from 'lucide-react'
 
 export function TodayPage() {
-  const [deadlines] = useLocalStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
-  const [movies] = useLocalStorage<Movie[]>('safespace-movies', initialMovies)
-  const [recipes] = useLocalStorage<Recipe[]>('safespace-recipes', initialRecipes)
-  const [morning] = useLocalStorage<MorningReport[]>('safespace-morning', [])
-  const [evening] = useLocalStorage<EveningReport[]>('safespace-evening', [])
-  const [statuses, setStatuses] = useLocalStorage<CurrentStatus[]>('safespace-status', [])
+  const [deadlines] = useSyncedStorage<Deadline[]>('safespace-deadlines', initialDeadlines)
+  const [movies] = useSyncedStorage<Movie[]>('safespace-movies', initialMovies)
+  const [recipes] = useSyncedStorage<Recipe[]>('safespace-recipes', initialRecipes)
+  const [morning] = useSyncedStorage<MorningReport[]>('safespace-morning', [])
+  const [evening] = useSyncedStorage<EveningReport[]>('safespace-evening', [])
+  const [statuses, setStatuses] = useSyncedStorage<CurrentStatus[]>('safespace-status', [])
 
   const today = todayISO()
   const hasMorning = morning.some(r => r.date === today)

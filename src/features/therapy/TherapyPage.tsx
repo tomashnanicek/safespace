@@ -1,15 +1,15 @@
 import { useMemo } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import type { EveningReport, MorningReport, BrainDumpEntry, CurrentStatus } from '../../types'
 import { FileText, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 
 export function TherapyPage() {
-  const [evening] = useLocalStorage<EveningReport[]>('safespace-evening', [])
-  const [morning] = useLocalStorage<MorningReport[]>('safespace-morning', [])
-  const [dumps] = useLocalStorage<BrainDumpEntry[]>('safespace-braindumps', [])
-  const [statuses] = useLocalStorage<CurrentStatus[]>('safespace-status', [])
+  const [evening] = useSyncedStorage<EveningReport[]>('safespace-evening', [])
+  const [morning] = useSyncedStorage<MorningReport[]>('safespace-morning', [])
+  const [dumps] = useSyncedStorage<BrainDumpEntry[]>('safespace-braindumps', [])
+  const [statuses] = useSyncedStorage<CurrentStatus[]>('safespace-status', [])
   const [copied, setCopied] = useState(false)
 
   const last14 = useMemo(() => {

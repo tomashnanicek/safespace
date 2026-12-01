@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { useSyncedStorage } from '../../hooks/useSyncedStorage'
 import { initialActivities } from '../../data/mock'
 import type { Activity } from '../../types'
-import { Shuffle, Plus, Trash2, Check, X, Timer, StickyNote } from 'lucide-react'
+import { Shuffle, Plus, Trash2, Check, Timer, StickyNote } from 'lucide-react'
 import { uid } from '../../lib/utils'
 
 const ALL_TAGS = ['pohyb', 'relax', 'venku', 'social', 'kreativita'] as const
 
 export function ActivitiesPage() {
-  const [activities, setActivities] = useLocalStorage<Activity[]>('safespace-activities', initialActivities)
+  const [activities, setActivities] = useSyncedStorage<Activity[]>('safespace-activities', initialActivities)
   const [suggestion, setSuggestion] = useState<Activity | null>(null)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Activity | null>(null)
